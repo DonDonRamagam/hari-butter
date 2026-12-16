@@ -29,11 +29,7 @@ namespace myTiles {
     //% fixedInstance jres blockIdentity=images._tile
     export const tile15 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
-    export const tile10 = image.ofBuffer(hex``);
-    //% fixedInstance jres blockIdentity=images._tile
     export const tile20 = image.ofBuffer(hex``);
-    //% fixedInstance jres blockIdentity=images._tile
-    export const tile17 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
     export const tile18 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
@@ -136,6 +132,10 @@ namespace myTiles {
     export const tile68 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
     export const tile61 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile10 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile17 = image.ofBuffer(hex``);
 
     helpers._registerFactory("tilemap", function(name: string) {
         switch(helpers.stringTrim(name)) {
@@ -194,18 +194,6 @@ namespace myTiles {
 . 2 2 2 2 2 2 2 2 2 . 
 . . . . . . . . . . . 
 `, [myTiles.transparency16,myTiles.tile21,myTiles.tile25,myTiles.tile26,myTiles.tile27,myTiles.tile28,myTiles.tile29], TileScale.Sixteen);
-            case "level8":
-            case "level7":return tiles.createTilemap(hex`0b000900000000000000000000000000040404040404040404000004000000070000000400000400000007000000040000040000000600000004000004000000000000000400000401020300000000050000040404040404040404000000000000000000000000`, img`
-. . . . . . . . . . . 
-. 2 2 2 2 2 2 2 2 2 . 
-. 2 . . . . . . . 2 . 
-. 2 . . . . . . . 2 . 
-. 2 . . . 2 . . . 2 . 
-. 2 . . . . . . . 2 . 
-. 2 . 2 . . . . . . 2 
-. 2 2 2 2 2 2 2 2 2 . 
-. . . . . . . . . . . 
-`, [myTiles.transparency16,myTiles.tile10,myTiles.tile16,myTiles.tile17,myTiles.tile20,myTiles.tile22,myTiles.tile23,myTiles.tile24], TileScale.Sixteen);
             case "level14":
             case "level4":return tiles.createTilemap(hex`2d001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003020300000300000000000300000000000000000000000000000003000000000000000000000000000000000000000000000000000300000000000000000000000300000000000000000300000000000000000000000003000000000002000000000000000000000300000000000000000003000000000000000204040404010102000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000200000000000000000300000000000000000000000000000004000000000000000000000000000400040000000000000000000000000300000000000000000000000000000000000000000000000000000002040000020004000004000000000000030303000000000000000000000000030000000000000000000000000000000000000000000000000004000000000000000000000000000200000400000004020004000000000000000202000200000000040002000000000000000000000000000000000000000403040000000000000000000000000000000000000000000000000000000003000000020000020000000000000000000000000000000000000000000000000000000404000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010102020101010102020202020202020202020202020202020202020202020202020202020202020202020202010102020202020202020202020202020202020202020202020202020202020202020202020202020202020202`, img`
 .............................................
@@ -225,6 +213,18 @@ namespace myTiles {
 ....2222.....................................
 .............................................
 `, [myTiles.transparency16,sprites.castle.tilePath7,sprites.castle.tileDarkGrass3,sprites.castle.tilePath5,sprites.castle.tilePath9], TileScale.Sixteen);
+            case "level8":
+            case "level7":return tiles.createTilemap(hex`0b000900000000000000000000000000040404040404040404000004000000070000000400000400000007000000040000040000000600000004000004000000000000000400000401020300000000050000040404040404040404000000000000000000000000`, img`
+. . . . . . . . . . . 
+. 2 2 2 2 2 2 2 2 2 . 
+. 2 . . . . . . . 2 . 
+. 2 . . . . . . . 2 . 
+. 2 . . . 2 . . . 2 . 
+. 2 . . . . . . . 2 . 
+. 2 . 2 . . . . . . 2 
+. 2 2 2 2 2 2 2 2 2 . 
+. . . . . . . . . . . 
+`, [myTiles.transparency16,myTiles.tile10,myTiles.tile16,myTiles.tile17,myTiles.tile20,myTiles.tile22,myTiles.tile23,myTiles.tile24], TileScale.Sixteen);
             case "level13":
             case "level13":return tiles.createTilemap(hex`1000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000`, img`
 . . . . . . . . . . . . . . . . 
@@ -352,12 +352,8 @@ namespace myTiles {
             case "tile14":return tile14;
             case "myTile13":
             case "tile15":return tile15;
-            case "myTile8":
-            case "tile10":return tile10;
             case "myTile18":
             case "tile20":return tile20;
-            case "myTile15":
-            case "tile17":return tile17;
             case "myTile16":
             case "tile18":return tile18;
             case "myTile20":
@@ -460,6 +456,10 @@ namespace myTiles {
             case "tile68":return tile68;
             case "myTile59":
             case "tile61":return tile61;
+            case "myTile8":
+            case "tile10":return tile10;
+            case "myTile15":
+            case "tile17":return tile17;
         }
         return null;
     })
