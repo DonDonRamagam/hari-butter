@@ -178,7 +178,8 @@ controller.player3.onButtonEvent(ControllerButton.B, ControllerButtonEvent.Press
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Will, function (sprite, otherSprite) {
     sprites.destroy(sprite)
-    statusbar2.value += -1
+    // change back to -1
+    statusbar2.value += -2
 })
 controller.player2.onButtonEvent(ControllerButton.B, ControllerButtonEvent.Pressed, function () {
     _2running = true
@@ -831,6 +832,10 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile12`, function (sprite, 
         dddddddddd444ddddd3ddddddddddddd4ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd44dddddddddddddddddddddddddddddddddd4ddddddddd
         `)
     tiles.setCurrentTilemap(tilemap`level17`)
+    tiles.placeOnTile(mySprite, tiles.getTileLocation(4, 14))
+    tiles.placeOnTile(mySprite2, tiles.getTileLocation(4, 14))
+    tiles.placeOnTile(mySprite3, tiles.getTileLocation(4, 14))
+    tiles.placeOnTile(mySprite4, tiles.getTileLocation(4, 14))
     game.showLongText("Level 2: Defending Against The Kulfi", DialogLayout.Bottom)
     mySprite6 = sprites.create(assets.image`myImage7`, SpriteKind.kulfi)
     scaling.scaleToPixels(mySprite6, 128, ScaleDirection.Uniformly, ScaleAnchor.Middle)
@@ -839,9 +844,16 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile12`, function (sprite, 
     mySprite6.y += -56
     statusbar = statusbars.create(20, 4, StatusBarKind.KulfiHealth)
     // U KNOW WHAT 2 DO
-    statusbar.value = 1
+    statusbar.value = 5
     statusbar.attachToSprite(mySprite6)
     effects.blizzard.startScreenEffect()
+    if (level1no3) {
+    	
+    } else if (level3) {
+    	
+    } else {
+    	
+    }
 })
 controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
     cameraman.follow(mySprite)
@@ -1087,12 +1099,6 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile47`, function (sprite, 
         bb..f.c.f.f.c.f.f.c.f.f.c.f.......
         cc...fff...fff...fff..bfff........
         `, SpriteKind.train)
-    animation.runImageAnimation(
-    mySprite5,
-    assets.animation`myAnim56`,
-    200,
-    false
-    )
     tiles.placeOnRandomTile(mySprite5, assets.tile`myTile63`)
     mySprite5.x += 26
     mySprite5.y += 32
@@ -1103,6 +1109,7 @@ statusbars.onZero(StatusBarKind.KulfiHealth, function (status) {
     sprites.destroy(mySprite6)
     level2 = false
     level3 = true
+    will_fight = true
     game.showLongText("LEVEL 3: BATTLE AGAINST WILL", DialogLayout.Bottom)
     statusbar2 = statusbars.create(20, 4, StatusBarKind.WillHealth)
     statusbar2.value = 80
@@ -1239,6 +1246,10 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.britishman, function (sprite
 })
 statusbars.onZero(StatusBarKind.WillHealth, function (status) {
     sprites.destroy(Willway, effects.fire, 1000)
+    will_fight = false
+    tiles.setWallAt(tiles.getTileLocation(20, 12), false)
+    tiles.setWallAt(tiles.getTileLocation(20, 13), false)
+    tiles.setWallAt(tiles.getTileLocation(20, 14), false)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.bullet, function (sprite, otherSprite) {
     if (mySprite.overlapsWith(otherSprite)) {
@@ -1348,6 +1359,12 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.train, function (sprite, otherSp
         mySprite4.setFlag(SpriteFlag.Invisible, true)
         scene.cameraFollowSprite(mySprite5)
         mySprite5.vx = 25
+        animation.runImageAnimation(
+        mySprite5,
+        assets.animation`myAnim56`,
+        200,
+        true
+        )
     } else {
     	
     }
@@ -1527,9 +1544,10 @@ let projectile6: Sprite = null
 let willattack = 0
 let _3doublejump = false
 let _4doublejump = false
-let level3 = false
+let will_fight = false
 let level1no2 = false
 let Willway: Sprite = null
+let level3 = false
 let statusbar: StatusBarSprite = null
 let mySprite6: Sprite = null
 let mySprite5: Sprite = null
@@ -1868,7 +1886,7 @@ game.onUpdate(function () {
     }
 })
 game.onUpdateInterval(15000, function () {
-    if (level3 == true) {
+    if (will_fight) {
         willattack = randint(0, 5)
         if (willattack == 0) {
             animation.runImageAnimation(
