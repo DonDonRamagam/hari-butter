@@ -22,10 +22,25 @@ namespace SpriteKind {
     export const NNNNNNNNNNNNNNYAAAAAAAAAAHHHHHHHHHHHHHHHHHH = SpriteKind.create()
     export const bag = SpriteKind.create()
     export const animal = SpriteKind.create()
+    export const nametag = SpriteKind.create()
 }
 namespace StatusBarKind {
     export const KulfiHealth = StatusBarKind.create()
     export const WillHealth = StatusBarKind.create()
+}
+function arrownametags () {
+    mySprite11.follow(mySprite)
+    mySprite12.follow(mySprite2)
+    mySprite13.follow(mySprite3)
+    mySprite14.follow(mySprite4)
+    mySprite11.setFlag(SpriteFlag.Ghost, true)
+    mySprite12.setFlag(SpriteFlag.Ghost, true)
+    mySprite13.setFlag(SpriteFlag.Ghost, true)
+    mySprite14.setFlag(SpriteFlag.Ghost, true)
+    mySprite11.setStayInScreen(true)
+    mySprite12.setStayInScreen(true)
+    mySprite13.setStayInScreen(true)
+    mySprite14.setStayInScreen(true)
 }
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Will, function (sprite, otherSprite) {
     if (mySprite.overlapsWith(otherSprite)) {
@@ -1488,6 +1503,10 @@ let right = false
 let cooldown3 = false
 let _3running = false
 let chandelier: Sprite = null
+let mySprite14: Sprite = null
+let mySprite13: Sprite = null
+let mySprite12: Sprite = null
+let mySprite11: Sprite = null
 let mySprite4: Sprite = null
 let mySprite3: Sprite = null
 let mySprite2: Sprite = null
@@ -1656,6 +1675,303 @@ mySprite4.setImage(img`
     . . . . . . . . . . . . . . . . 
     `)
 runtitlescreen()
+mySprite11 = sprites.create(assets.image`myImage11`, SpriteKind.nametag)
+mySprite12 = sprites.create(assets.image`myImage18`, SpriteKind.nametag)
+mySprite13 = sprites.create(assets.image`myImage23`, SpriteKind.nametag)
+mySprite14 = sprites.create(assets.image`myImage24`, SpriteKind.nametag)
+arrownametags()
+game.onUpdate(function () {
+    if (mySprite.top > scene.cameraProperty(CameraProperty.Bottom) || mySprite.bottom < scene.cameraProperty(CameraProperty.Top)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite11, true)
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim71`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim65`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim70`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim69`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim65`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite11, false)
+        mySprite11.setImage(assets.image`myImage23`)
+    }
+    if (mySprite2.top > scene.cameraProperty(CameraProperty.Bottom) || mySprite2.bottom < scene.cameraProperty(CameraProperty.Top)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite12, true)
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim75`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim72`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim74`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim73`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim72`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite12, false)
+        mySprite12.setImage(assets.image`myImage23`)
+    }
+    if (mySprite3.top > scene.cameraProperty(CameraProperty.Bottom) || mySprite3.bottom < scene.cameraProperty(CameraProperty.Top)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite13, true)
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim78`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim66`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim77`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim76`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim66`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite13, false)
+        mySprite13.setImage(assets.image`myImage23`)
+    }
+    if (mySprite4.top > scene.cameraProperty(CameraProperty.Bottom) || mySprite4.bottom < scene.cameraProperty(CameraProperty.Top)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite14, true)
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim81`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim67`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim80`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim79`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim67`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite14, false)
+        mySprite14.setImage(assets.image`myImage23`)
+    }
+})
+game.onUpdate(function () {
+    if (mySprite.left > scene.cameraProperty(CameraProperty.Right) || mySprite.right < scene.cameraProperty(CameraProperty.Left)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite11, true)
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim71`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim65`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim70`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim69`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite11,
+        assets.animation`myAnim65`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite11, false)
+        mySprite11.setImage(assets.image`myImage23`)
+    }
+    if (mySprite2.left > scene.cameraProperty(CameraProperty.Right) || mySprite2.right < scene.cameraProperty(CameraProperty.Left)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite12, true)
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim75`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim72`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim74`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim73`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite12,
+        assets.animation`myAnim72`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite12, false)
+        mySprite12.setImage(assets.image`myImage23`)
+    }
+    if (mySprite3.left > scene.cameraProperty(CameraProperty.Right) || mySprite3.right < scene.cameraProperty(CameraProperty.Left)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite13, true)
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim78`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim66`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim77`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim76`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite13,
+        assets.animation`myAnim66`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite13, false)
+        mySprite13.setImage(assets.image`myImage23`)
+    }
+    if (mySprite4.left > scene.cameraProperty(CameraProperty.Right) || mySprite4.right < scene.cameraProperty(CameraProperty.Left)) {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite14, true)
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim81`,
+        200,
+        characterAnimations.rule(Predicate.MovingUp)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim67`,
+        200,
+        characterAnimations.rule(Predicate.MovingDown)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim80`,
+        200,
+        characterAnimations.rule(Predicate.MovingLeft)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim79`,
+        200,
+        characterAnimations.rule(Predicate.MovingRight)
+        )
+        characterAnimations.loopFrames(
+        mySprite14,
+        assets.animation`myAnim67`,
+        200,
+        characterAnimations.rule(Predicate.NotMoving)
+        )
+    } else {
+        characterAnimations.setCharacterAnimationsEnabled(mySprite14, false)
+        mySprite14.setImage(assets.image`myImage23`)
+    }
+})
 game.onUpdate(function () {
     if (running) {
         controller.moveSprite(mySprite, 100, 0)
@@ -2008,6 +2324,12 @@ game.onUpdateInterval(1000, function () {
         true
         )
     }
+})
+forever(function () {
+	
+})
+forever(function () {
+	
 })
 game.onUpdateInterval(500, function () {
     if (bags) {
