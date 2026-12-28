@@ -1831,22 +1831,22 @@ game.onUpdate(function () {
     if (running) {
         controller.moveSprite(mySprite, 100, 0)
     } else {
-        controller.moveSprite(mySprite, 50, 0)
+        controller.moveSprite(mySprite, 65, 0)
     }
     if (_2running) {
         controller.player2.moveSprite(mySprite2, 100, 0)
     } else {
-        controller.player2.moveSprite(mySprite2, 50, 0)
+        controller.player2.moveSprite(mySprite2, 65, 0)
     }
     if (_3running) {
         controller.player3.moveSprite(mySprite3, 100, 0)
     } else {
-        controller.player3.moveSprite(mySprite3, 50, 0)
+        controller.player3.moveSprite(mySprite3, 65, 0)
     }
     if (_4running) {
         controller.player4.moveSprite(mySprite4, 100, 0)
     } else {
-        controller.player4.moveSprite(mySprite4, 50, 0)
+        controller.player4.moveSprite(mySprite4, 65, 0)
     }
 })
 game.onUpdate(function () {
