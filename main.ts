@@ -110,8 +110,6 @@ scene.onHitWall(SpriteKind.Player, function (sprite, location) {
         tiles.placeOnRandomTile(chandelier, assets.tile`myTile21`)
         chandelier.ay = 400
         tiles.setTileAt(mySprite.tilemapLocation().getNeighboringLocation(CollisionDirection.Bottom), assets.tile`transparency16`)
-    } else {
-    	
     }
 })
 controller.player3.onButtonEvent(ControllerButton.B, ControllerButtonEvent.Pressed, function () {
@@ -1193,7 +1191,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.train, function (sprite, otherSp
         animation.runImageAnimation(
         mySprite5,
         assets.animation`myAnim56`,
-        200,
+        150,
         true
         )
     }
