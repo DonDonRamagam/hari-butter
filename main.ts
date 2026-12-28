@@ -43,26 +43,7 @@ function arrownametags () {
     mySprite14.setStayInScreen(true)
 }
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Will, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.setLife(0)
-    } else {
-    	
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.setLife(0)
-    } else {
-    	
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.setLife(0)
-    } else {
-    	
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.setLife(0)
-    } else {
-    	
-    }
+    info.changeLifeBy(-5)
 })
 controller.player2.onButtonEvent(ControllerButton.A, ControllerButtonEvent.Repeated, function () {
     mySprite2.vy = -50
@@ -408,26 +389,6 @@ controller.player2.onButtonEvent(ControllerButton.A, ControllerButtonEvent.Press
         }
     }
 })
-info.player4.onLifeZero(function () {
-    mySprite4.setFlag(SpriteFlag.Ghost, true)
-    animation.runImageAnimation(
-    mySprite4,
-    assets.animation`myAnim47`,
-    50,
-    true
-    )
-    animation.runMovementAnimation(
-    mySprite4,
-    animation.animationPresets(animation.flyToCenter),
-    2000,
-    false
-    )
-    scene.cameraShake(8, 2000)
-    timer.background(function () {
-        pause(2000)
-        sprites.destroy(mySprite4, effects.disintegrate, 2000)
-    })
-})
 function runtitlescreen () {
     scroller.setBackgroundScrollOffset(0, 0)
     scene.setBackgroundImage(assets.image`myImage1`)
@@ -476,27 +437,7 @@ function runtitlescreen () {
     titlescreen = true
 }
 sprites.onOverlap(SpriteKind.Player, SpriteKind.bag, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.changeLifeBy(-1)
-    } else {
-    	
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.changeLifeBy(-1)
-    } else {
-    	
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.changeLifeBy(-1)
-    } else {
-    	
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.changeLifeBy(-1)
-    } else {
-    	
-    }
-    sprites.destroy(otherSprite)
+    info.changeLifeBy(-1)
 })
 controller.player3.onButtonEvent(ControllerButton.A, ControllerButtonEvent.Repeated, function () {
     mySprite3.vy = -50
@@ -836,10 +777,7 @@ function start_game () {
         tiles.placeOnTile(mySprite7, value)
         mySprite7.follow(mySprite, 50)
     }
-    info.setLife(5)
-    info.player2.setLife(5)
-    info.player3.setLife(5)
-    info.player4.setLife(5)
+    info.setLife(20)
     mySprite.setImage(assets.image`Hari`)
     mySprite2.setImage(assets.image`Don`)
     mySprite3.setImage(assets.image`Harmony`)
@@ -862,69 +800,10 @@ controller.player2.onButtonEvent(ControllerButton.Right, ControllerButtonEvent.P
     left = false
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.cat, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.changeLifeBy(-1)
-    } else {
-    	
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.changeLifeBy(-1)
-    } else {
-    	
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.changeLifeBy(-1)
-    } else {
-    	
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.changeLifeBy(-1)
-    } else {
-    	
-    }
-    tiles.placeOnTile(otherSprite, Willway.tilemapLocation())
-})
-info.player3.onLifeZero(function () {
-    mySprite3.setFlag(SpriteFlag.Ghost, true)
-    animation.runImageAnimation(
-    mySprite3,
-    assets.animation`myAnim29`,
-    50,
-    true
-    )
-    animation.runMovementAnimation(
-    mySprite3,
-    animation.animationPresets(animation.flyToCenter),
-    2000,
-    false
-    )
-    scene.cameraShake(8, 2000)
-    timer.background(function () {
-        pause(2000)
-        sprites.destroy(mySprite3, effects.disintegrate, 2000)
-    })
+    info.changeLifeBy(-1)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.kulfi, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.setLife(0)
-    } else {
-    	
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.setLife(0)
-    } else {
-    	
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.setLife(0)
-    } else {
-    	
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.setLife(0)
-    } else {
-    	
-    }
+    info.changeLifeBy(-5)
 })
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile47`, function (sprite, location) {
     level1 = false
@@ -1173,6 +1052,61 @@ info.onLifeZero(function () {
         pause(2000)
         sprites.destroy(mySprite, effects.disintegrate, 2000)
     })
+    mySprite2.setFlag(SpriteFlag.Ghost, true)
+    animation.runImageAnimation(
+    mySprite2,
+    assets.animation`myAnim18`,
+    50,
+    true
+    )
+    animation.runMovementAnimation(
+    mySprite2,
+    animation.animationPresets(animation.flyToCenter),
+    2000,
+    false
+    )
+    scene.cameraShake(8, 2000)
+    timer.background(function () {
+        pause(2000)
+        sprites.destroy(mySprite2, effects.disintegrate, 2000)
+    })
+    mySprite3.setFlag(SpriteFlag.Ghost, true)
+    animation.runImageAnimation(
+    mySprite3,
+    assets.animation`myAnim29`,
+    50,
+    true
+    )
+    animation.runMovementAnimation(
+    mySprite3,
+    animation.animationPresets(animation.flyToCenter),
+    2000,
+    false
+    )
+    scene.cameraShake(8, 2000)
+    timer.background(function () {
+        pause(2000)
+        sprites.destroy(mySprite3, effects.disintegrate, 2000)
+    })
+    mySprite4.setFlag(SpriteFlag.Ghost, true)
+    animation.runImageAnimation(
+    mySprite4,
+    assets.animation`myAnim47`,
+    50,
+    true
+    )
+    animation.runMovementAnimation(
+    mySprite4,
+    animation.animationPresets(animation.flyToCenter),
+    2000,
+    false
+    )
+    scene.cameraShake(8, 2000)
+    timer.background(function () {
+        pause(2000)
+        sprites.destroy(mySprite4, effects.disintegrate, 2000)
+        game.gameOver(false)
+    })
 })
 controller.player2.onButtonEvent(ControllerButton.Left, ControllerButtonEvent.Pressed, function () {
     cameraman.follow(mySprite2)
@@ -1225,18 +1159,7 @@ statusbars.onZero(StatusBarKind.WillHealth, function (status) {
     tiles.setWallAt(tiles.getTileLocation(20, 14), false)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.bullet, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.changeLifeBy(-1)
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.changeLifeBy(-1)
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.changeLifeBy(-1)
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.changeLifeBy(-1)
-    }
+    info.changeLifeBy(-1)
     sprites.destroy(otherSprite)
 })
 controller.player4.onButtonEvent(ControllerButton.Left, ControllerButtonEvent.Pressed, function () {
@@ -1245,51 +1168,18 @@ controller.player4.onButtonEvent(ControllerButton.Left, ControllerButtonEvent.Pr
     left = true
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.bus, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.changeLifeBy(-1)
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.changeLifeBy(-1)
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.changeLifeBy(-1)
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.changeLifeBy(-1)
-    }
+    info.changeLifeBy(-1)
     sprite.x += -16
 })
 controller.player4.onButtonEvent(ControllerButton.A, ControllerButtonEvent.Repeated, function () {
     mySprite4.vy = -50
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.explodingkulfi, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.changeLifeBy(-1)
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.changeLifeBy(-1)
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.changeLifeBy(-1)
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.changeLifeBy(-1)
-    }
+    info.changeLifeBy(-1)
     sprites.destroy(otherSprite)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.animal, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.changeLifeBy(-1)
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.changeLifeBy(-1)
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.changeLifeBy(-1)
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.changeLifeBy(-1)
-    }
+    info.changeLifeBy(-1)
     sprites.destroy(otherSprite)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.train, function (sprite, otherSprite) {
@@ -1328,42 +1218,8 @@ controller.player3.onButtonEvent(ControllerButton.A, ControllerButtonEvent.Press
     }
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.elephant, function (sprite, otherSprite) {
-    if (mySprite.overlapsWith(otherSprite)) {
-        info.changeLifeBy(-1)
-    }
-    if (mySprite2.overlapsWith(otherSprite)) {
-        info.player2.changeLifeBy(-1)
-    }
-    if (mySprite3.overlapsWith(otherSprite)) {
-        info.player3.changeLifeBy(-1)
-    }
-    if (mySprite4.overlapsWith(otherSprite)) {
-        info.player4.changeLifeBy(-1)
-    }
+    info.changeLifeBy(-1)
     sprite.x += -16
-})
-info.player2.onLifeZero(function () {
-    mySprite2.setFlag(SpriteFlag.Ghost, true)
-    animation.runImageAnimation(
-    mySprite2,
-    assets.animation`myAnim18`,
-    50,
-    true
-    )
-    animation.runMovementAnimation(
-    mySprite2,
-    animation.animationPresets(animation.flyToCenter),
-    2000,
-    false
-    )
-    scene.cameraShake(8, 2000)
-    timer.background(function () {
-        pause(2000)
-        sprites.destroy(mySprite2, effects.disintegrate, 2000)
-    })
-})
-sprites.onDestroyed(SpriteKind.Player, function (sprite) {
-    alldead += 1
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.britishman, function (sprite, otherSprite) {
     otherSprite.x += 16
@@ -1467,12 +1323,11 @@ let bags = false
 let mySprite9: Sprite = null
 let projectile6: Sprite = null
 let willattack = 0
-let alldead = 0
 let _3doublejump = false
 let _4doublejump = false
 let will_fight = false
-let level1no2 = false
 let Willway: Sprite = null
+let level1no2 = false
 let mySprite7: Sprite = null
 let level1 = false
 let cameraman: Sprite = null
@@ -1610,6 +1465,8 @@ let radlogo = sprites.create(img`
     `, SpriteKind.logo)
 scaling.scaleToPixels(radlogo, 51, ScaleDirection.Horizontally, ScaleAnchor.Middle)
 scaling.scaleToPixels(radlogo, 28, ScaleDirection.Vertically, ScaleAnchor.Middle)
+game.setGameOverMessage(false, "U LOSE HUR HUR HURDY HUR!")
+game.setGameOverEffect(false, effects.dissolve)
 pause(2000)
 sprites.destroy(radlogo)
 tiles.setCurrentTilemap(tilemap`level13`)
@@ -2102,13 +1959,6 @@ game.onUpdate(function () {
         150,
         characterAnimations.rule(Predicate.MovingRight)
         )
-    }
-})
-game.onUpdate(function () {
-    if (alldead == 4) {
-        game.setGameOverMessage(false, "U LOSE HUR HUR HURDY HUR!")
-        game.setGameOverEffect(false, effects.dissolve)
-        game.gameOver(false)
     }
 })
 game.onUpdateInterval(15000, function () {
