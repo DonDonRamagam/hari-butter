@@ -610,24 +610,6 @@ function start_game () {
     game.showLongText("CONTROLS:\\nArrow Keys/WASD/D-PAD = Movement\\n(A)/Spacebar/'Z' key (Pressed) = Jump\\n(A)/Spacebar/'Z' key (Held) = Levitate\\n(B)/'Enter' key/'X' key (Pressed) = Attack\\n(B)/'Enter' key/'X' key (Held) = Run", DialogLayout.Full)
     scroller.scrollBackgroundWithSpeed(0, 0)
     scroller.setBackgroundScrollOffset(0, 0)
-    cameraman = sprites.create(img`
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        . . . . . . . . . . . . . . . . 
-        `, SpriteKind.camera)
     scene.cameraFollowSprite(cameraman)
     sprites.destroy(Harilogo)
     sprites.destroy(gggggfghhfncn)
@@ -1063,7 +1045,6 @@ info.onLifeZero(function () {
     2000,
     false
     )
-    scene.cameraShake(8, 2000)
     timer.background(function () {
         pause(2000)
         sprites.destroy(mySprite2, effects.disintegrate, 2000)
@@ -1081,7 +1062,6 @@ info.onLifeZero(function () {
     2000,
     false
     )
-    scene.cameraShake(8, 2000)
     timer.background(function () {
         pause(2000)
         sprites.destroy(mySprite3, effects.disintegrate, 2000)
@@ -1099,10 +1079,10 @@ info.onLifeZero(function () {
     2000,
     false
     )
-    scene.cameraShake(8, 2000)
     timer.background(function () {
         pause(2000)
         sprites.destroy(mySprite4, effects.disintegrate, 2000)
+        pause(2000)
         game.gameOver(false)
     })
 })
@@ -1328,7 +1308,6 @@ let Willway: Sprite = null
 let level1no2 = false
 let mySprite7: Sprite = null
 let level1 = false
-let cameraman: Sprite = null
 let level3 = false
 let statusbar: StatusBarSprite = null
 let mySprite6: Sprite = null
@@ -1364,6 +1343,7 @@ let mySprite4: Sprite = null
 let mySprite3: Sprite = null
 let mySprite2: Sprite = null
 let mySprite: Sprite = null
+let cameraman: Sprite = null
 let harimoveornah = false
 let movingornah = false
 let talkingamount = 0
@@ -1465,16 +1445,46 @@ scaling.scaleToPixels(radlogo, 51, ScaleDirection.Horizontally, ScaleAnchor.Midd
 scaling.scaleToPixels(radlogo, 28, ScaleDirection.Vertically, ScaleAnchor.Middle)
 game.setGameOverMessage(false, "U LOSE HUR HUR HURDY HUR!")
 game.setGameOverEffect(false, effects.dissolve)
-pause(2000)
-sprites.destroy(radlogo)
-tiles.setCurrentTilemap(tilemap`level13`)
+cameraman = sprites.create(img`
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    `, SpriteKind.camera)
 mySprite = sprites.create(assets.image`Hari`, SpriteKind.Player)
 mySprite2 = sprites.create(assets.image`Don`, SpriteKind.Player)
 mySprite3 = sprites.create(assets.image`Harmony`, SpriteKind.Player)
 mySprite4 = sprites.create(assets.image`Appear`, SpriteKind.Player)
-mySprite2.ay = 400
-mySprite3.ay = 400
-mySprite4.ay = 400
+mySprite.setImage(img`
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    `)
 mySprite2.setImage(img`
     . . . . . . . . . . . . . . . . 
     . . . . . . . . . . . . . . . . 
@@ -1529,6 +1539,12 @@ mySprite4.setImage(img`
     . . . . . . . . . . . . . . . . 
     . . . . . . . . . . . . . . . . 
     `)
+pause(2000)
+sprites.destroy(radlogo)
+tiles.setCurrentTilemap(tilemap`level13`)
+mySprite2.ay = 400
+mySprite3.ay = 400
+mySprite4.ay = 400
 runtitlescreen()
 mySprite11 = sprites.create(assets.image`myImage11`, SpriteKind.nametag)
 mySprite12 = sprites.create(assets.image`myImage18`, SpriteKind.nametag)
